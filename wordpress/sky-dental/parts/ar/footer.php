@@ -70,7 +70,7 @@
 </ul>
 </div>
 </div>
-<div class="sky-footer__end"><span>© 2026 سكاي للأسنان</span><span>ترخيص أ/173</span><span>تصميم <a href="https://stackrais.com" target="_blank" rel="noopener">Stackrais</a></span>
+<div class="sky-footer__end"><span>© 2026 سكاي للأسنان</span><span>ترخيص أ/173</span><span>تصميم وتطوير <a href="https://stackrais.com" target="_blank" rel="noopener">Stackrais</a></span>
 </div>
 </div>
 </footer>

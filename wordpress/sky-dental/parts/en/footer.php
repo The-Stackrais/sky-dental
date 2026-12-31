@@ -70,7 +70,7 @@
 </ul>
 </div>
 </div>
-<div class="sky-footer__end"><span>© 2026 Sky Dental</span><span>Licence A/173</span><span>Designed by <a href="https://stackrais.com" target="_blank" rel="noopener">Stackrais</a></span>
+<div class="sky-footer__end"><span>© 2026 Sky Dental</span><span>Licence A/173</span><span>Designed and developed by <a href="https://stackrais.com" target="_blank" rel="noopener">Stackrais</a></span>
 </div>
 </div>
 </footer>
