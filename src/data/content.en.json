@@ -23,10 +23,8 @@
       "label": "Visit us"
     }
   ],
-  "switch": {
-    "label": "عربي",
-    "aria": "النسخة العربية"
-  },
+  "switch": "Language",
+  "pause": "Pause the animation",
   "menu": {
     "open": "Menu",
     "close": "Close",

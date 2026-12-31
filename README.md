@@ -27,6 +27,13 @@ The way to WordPress is in [WORDPRESS.md](WORDPRESS.md).
 | Icons | `src/components/Icon.jsx` |
 | Design | `src/styles.css` |
 | Motion, menu, finder, map, today's hours | `src/motion.js` |
+| The treatment film of each floor | drawing in `src/components/Treatment.jsx`, moves in `src/motion.js` (part 3), its three lines in `floors.json` (`stepsAr`, `stepsEn`) |
+
+## Fonts, colours and icons
+
+- English, in both languages, and all numbers: Figtree. Arabic: Alexandria for headings, Readex Pro for text. The files are in `public/fonts/`, all under the Open Font License.
+- Colours are the variables at the top of `src/styles.css`. `--aqua` is the accent.
+- Line icons: UIX Icons by MD Rakib Shekh (MIT). WhatsApp logo: Simple Icons (CC0).
 
 The dots of the logo are the only stars in the design, apart from the rating stars in the reviews.
 

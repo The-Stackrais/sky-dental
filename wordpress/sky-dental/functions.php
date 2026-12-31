@@ -128,8 +128,8 @@ add_action(
 	'wp_head',
 	function () {
 		echo '<script>' . '(function(d){d.classList.add(\'has-js\');if(!matchMedia(\'(prefers-reduced-motion: reduce)\').matches){d.classList.add(\'has-motion\');setTimeout(function(){window.skyReady||d.classList.remove(\'has-motion\')},5000)}})(document.documentElement)' . "</script>\n";
-		foreach ( array( 'alexandria', 'readex-pro' ) as $font ) {
-			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin="anonymous">' . "\n", esc_url( get_theme_file_uri( 'fonts/' . $font . ( 'ar' === sky_lang() ? '-arabic' : '-latin' ) . '.woff2' ) ) );
+		foreach ( 'en' === sky_lang() ? array( 'figtree-latin' ) : array( 'alexandria-arabic', 'readex-pro-arabic' ) as $font ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin="anonymous">' . "\n", esc_url( get_theme_file_uri( 'fonts/' . $font . '.woff2' ) ) );
 		}
 		if ( ! is_page() ) {
 			return;

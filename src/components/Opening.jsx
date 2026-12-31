@@ -1,4 +1,4 @@
-import { content, doctors, GOOGLE, PHONE, PHONE_SHOWN, photo, photoSet, pick, whatsapp } from '../site.js';
+import { content, doctors, fill, GOOGLE, PHONE, PHONE_SHOWN, photo, photoSet, pick, whatsapp } from '../site.js';
 import { Anatomy } from './Dental.jsx';
 import { Icon } from './Icon.jsx';
 import { Button, Lines } from './Parts.jsx';
@@ -8,16 +8,19 @@ const HERO_DOCTOR = doctors.find((d) => d.id === 'abul');
 
 export function Hero({ lang }) {
   const t = content[lang].hero;
+  const { messages } = content[lang];
+  const words = t.lines.at(-1).split(' ');
+  const lines = [...t.lines.slice(0, -1), <>{words.slice(0, -1).join(' ')} <span className="sky-hero__key">{words.at(-1)}<svg className="sky-hero__smile" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2c60 14 240 14 300 0-50 28-250 28-300 0z" /></svg></span></>];
   const comma = lang === 'ar' ? '،' : ',';
   return (
     <section className="sky-hero" id="top">
       <div className="sky-hero__stage">
         <div className="sky-hero__text">
-          <p className="sky-label sky-hero__label">{t.label}</p>
-          <Lines as="h1" lines={t.lines} className="sky-h1" />
+          <p className="sky-label sky-hero__label"><Icon name="pin" />{t.label}</p>
+          <Lines as="h1" lines={lines} className="sky-h1" />
           <p className="sky-hero__lead">{t.text}</p>
           <div className="sky-hero__actions">
-            <Button kind="wa" href={whatsapp(content[lang].messages.general)}>{t.cta}</Button>
+            <Button kind="wa" href={whatsapp(messages.general)}>{t.cta}</Button>
             <Button href="#floors">{t.cta2}</Button>
           </div>
           <p className="sky-hero__rating"><b>4.8</b> {t.rating}</p>
@@ -26,7 +29,7 @@ export function Hero({ lang }) {
           <div className="sky-hero__tooth"><Anatomy names={t.tooth} rtl={lang === 'ar'} /></div>
           <img className="sky-hero__doctor" src={photo('hero-doctor.webp')} width="726" height="831" alt={`${HERO_DOCTOR[lang]}${comma} ${pick(HERO_DOCTOR, 'title', lang)}`} fetchPriority="high" />
           <figure className="sky-hero__spot"><img src={photo('team-sm.webp')} alt={t.teamAlt} /></figure>
-          <p className="sky-hero__name" aria-hidden="true"><Icon name="doctor" /><b>{HERO_DOCTOR[lang]}</b><span>{pick(HERO_DOCTOR, 'title', lang)}</span></p>
+          <a className="sky-hero__name" href={whatsapp(fill(messages.doctor, { doctor: HERO_DOCTOR[lang] }))} target="_blank" rel="noopener" aria-label={`${content[lang].doctors.button}: ${HERO_DOCTOR[lang]}`}><Icon name="doctor" /><b>{HERO_DOCTOR[lang]}</b><span>{pick(HERO_DOCTOR, 'title', lang)}</span><Icon name="whatsapp" /></a>
         </div>
         {/* The small team photo grows out of its place until it fills the screen */}
         <div className="sky-hero__room" aria-hidden="true"><img src={photo('team.webp')} {...photoSet('team.webp', '100vw')} alt="" loading="lazy" decoding="async" /></div>

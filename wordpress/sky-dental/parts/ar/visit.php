@@ -18,7 +18,7 @@
 <dd>مسكرين</dd>
 </div>
 </dl>
-<div class="sky-visit__actions"><a class="sky-btn sky-btn--solid " href="https://maps.google.com/?cid=16890357844599663788" target="_blank" rel="noopener"><span>افتحوا الخريطة</span><svg class="sky-icon sky-icon--pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"></path></svg></a><a class="sky-btn sky-btn--line " href="tel:+96522085666"><span>اتصلوا علينا</span><svg class="sky-icon sky-icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"></path></svg></a>
+<div class="sky-visit__actions"><a class="sky-btn sky-btn--solid " href="https://maps.google.com/?cid=16890357844599663788" target="_blank" rel="noopener"><span>افتحوا الخريطة</span><svg class="sky-icon sky-icon--pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5S4.5 15 4.5 9.5a7.5 7.5 0 0 1 15 0c0 5.5-7.5 12-7.5 12"></path><path d="M9.25 9.5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0-5.5 0"></path></svg></a><a class="sky-btn sky-btn--line " href="tel:+96522085666"><span>اتصلوا علينا</span><svg class="sky-icon sky-icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5c.8 0 1.3.5 1.5 1.25l.75 3c.15.75-.15 1.35-.75 1.75l-1.5 1c1.2 2.5 2.4 3.8 5 5l1-1.5c.4-.6 1-.9 1.75-.75l3 .75c.75.2 1.25.7 1.25 1.5v3c0 1.1-.9 2-2 2c-8 0-15-7-15-15c0-1.1.9-2 2-2Z"></path></svg></a>
 </div>
 </div>
 <div class="sky-visit__map">

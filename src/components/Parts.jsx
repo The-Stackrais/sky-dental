@@ -24,6 +24,11 @@ export const Button = ({ kind = 'line', href, icon = iconOf(href), children, cla
   );
 };
 
+// Stops and starts everything that plays by itself. motion.js shows it only when something moves.
+export const Pause = ({ lang }) => (
+  <button className="sky-pause" type="button" aria-pressed="false" aria-label={content[lang].pause} hidden><Icon name="pause" /><Icon name="play" /></button>
+);
+
 // A heading with fixed line breaks, so each line can rise on its own.
 export const Lines = ({ as: Tag = 'h2', lines, className = '', ...rest }) => (
   <Tag className={`sky-lines ${className}`} {...rest}>

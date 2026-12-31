@@ -1,10 +1,11 @@
 import { content, EMAIL, INSTAGRAM, pages, PHONE, PHONE_SHOWN, url, whatsapp } from '../site.js';
 import { Button, Logo } from './Parts.jsx';
-import { Icon } from './Icon.jsx';
+import { Flag, Icon } from './Icon.jsx';
+
+const LANGUAGES = { ar: 'العربية', en: 'English' };
 
 export function Header({ lang, slug }) {
   const t = content[lang];
-  const other = lang === 'ar' ? 'en' : 'ar';
   return (
     <header className="sky-header">
       <Logo lang={lang} />
@@ -16,7 +17,15 @@ export function Header({ lang, slug }) {
           <span className="sky-header__bars" aria-hidden="true"><i /><i /></span>
           <span className="sky-header__menu-label">{t.menu.open}</span>
         </button>
-        <a className="sky-header__lang" href={url(other, slug)} hrefLang={other} lang={other} aria-label={t.switch.aria}>{t.switch.label}</a>
+        {/* Opens and closes without JavaScript, motion.js only adds Escape and the click outside */}
+        <details className="sky-lang">
+          <summary aria-label={`${t.switch}: ${LANGUAGES[lang]}`}><Flag lang={lang} /><Icon name="down" /></summary>
+          <div className="sky-lang__list">
+            {Object.entries(LANGUAGES).map(([code, name]) => (code === lang
+              ? <span className="sky-lang__item" aria-current="true" key={code}><Flag lang={code} />{name}<Icon name="check" /></span>
+              : <a className="sky-lang__item" href={url(code, slug)} hrefLang={code} lang={code} key={code}><Flag lang={code} />{name}</a>))}
+          </div>
+        </details>
         <Button kind="wa" className="sky-header__book" href={whatsapp(t.messages.general)}>{t.book}</Button>
       </div>
     </header>

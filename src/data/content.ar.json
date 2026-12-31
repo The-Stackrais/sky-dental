@@ -23,10 +23,8 @@
       "label": "وين موقعنا"
     }
   ],
-  "switch": {
-    "label": "EN",
-    "aria": "English version"
-  },
+  "switch": "اللغة",
+  "pause": "وقفوا الحركة",
   "menu": {
     "open": "القائمة",
     "close": "سكروا",

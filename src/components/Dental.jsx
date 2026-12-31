@@ -54,7 +54,7 @@ export function Anatomy({ names, rtl }) {
       <defs>
         <linearGradient id="sky-enamel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#DCE6F7" /></linearGradient>
         <linearGradient id="sky-dentine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D3DFF4" /><stop offset="1" stopColor="#B4C6EA" /></linearGradient>
-        <linearGradient id="sky-pulp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7E93C6" /><stop offset="1" stopColor="#50619B" /></linearGradient>
+        <linearGradient id="sky-pulp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1C8E9D" /><stop offset="1" stopColor="#2F5C95" /></linearGradient>
       </defs>
       <path className="sky-anatomy__enamel" d={tooth} pathLength="1" />
       <path className="sky-anatomy__dentine" d={dentine} />
@@ -109,7 +109,7 @@ const TEETH = [...arch('up', 176, 214, -26), ...arch('low', 168, 200, 26)];
 export const Chart = ({ className = '', children }) => (
   <svg className={`sky-chart ${className}`} viewBox="-222 -274 444 536" aria-hidden="true" data-draw="">
     {TEETH.map((t) => (
-      <g key={t.no} style={{ '--k': t.order }}>
+      <g key={t.no} data-no={t.no} style={{ '--k': t.order }}>
         <path className="sky-chart__tooth" d={t.outline} pathLength="1" />
         <path className="sky-chart__groove" d={t.groove} />
         <text x={t.x} y={t.y + 4}>{t.no}</text>

@@ -1,5 +1,5 @@
 // All behaviour of the page in one file, without React, so the WordPress theme can load it unchanged.
-// 1 helpers  2 menu, links, finder, map, hours  3 drawings  4 the lift  5 scroll moves  6 start
+// 1 helpers  2 menu, links, finder, map, hours  3 the treatment films  4 the lift  5 scroll moves  6 start
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -119,10 +119,61 @@ function rollFinder(floor) {
   display.classList.toggle('is-floor', !!floor);
   $$('[data-photo]', display).forEach((img) => img.classList.toggle('is-on', +img.dataset.photo === floor));
 }
+
+// Until the visitor points at a need, the finder shows them one by one: the button fills, the lift
+// rides to its floor, and the teeth it is about light up in the chart.
+const LIVE = 3.2; // seconds per need
+const needs = $$('.sky-need');
+const chart = $$('.sky-finder__chart g');
 let chosen = null;
+let paused = false; // by the pause button, for everything that plays by itself
+let live = null;
+let liveAt = -1;
+let finderInView = false;
+let pointing = false;
+function showNeed(need) {
+  rollFinder(need ? +need.dataset.floor : 0);
+  const teeth = need ? need.dataset.teeth.split(' ') : [];
+  chart.forEach((g) => g.classList.toggle('is-lit', teeth.includes(g.dataset.no)));
+}
+function stopLive() {
+  live?.kill();
+  live = null;
+  needs.forEach((n) => n.classList.remove('is-live'));
+}
+function playLive() {
+  if (!motion || !strip || chosen || pointing) return;
+  if (paused || !finderInView) { live?.pause(); return; }
+  if (live) { live.play(); return; }
+  liveAt = (liveAt + 1) % needs.length;
+  const need = needs[liveAt];
+  need.classList.add('is-live');
+  showNeed(need);
+  live = gsap.fromTo(need, { '--live': 0 }, { '--live': 1, duration: LIVE, ease: 'none', onComplete: () => { stopLive(); playLive(); } });
+}
+function pointAt(need) {
+  pointing = !!need;
+  if (need) { stopLive(); liveAt = needs.indexOf(need); showNeed(need); return; }
+  if (chosen) showNeed(chosen);
+  else if (paused || !motion) showNeed(null);
+  else gsap.delayedCall(0.8, playLive);
+}
+const pauseButtons = $$('.sky-pause');
+for (const button of pauseButtons) {
+  button.hidden = !motion;
+  button.addEventListener('click', () => {
+    paused = !paused;
+    pauseButtons.forEach((b) => b.setAttribute('aria-pressed', paused));
+    playLive();
+    playFilm();
+  });
+}
+
 function chooseNeed(link) {
   chosen = link;
-  $$('.sky-need').forEach((n) => n.classList.toggle('is-chosen', n === link));
+  stopLive();
+  showNeed(link);
+  needs.forEach((n) => n.classList.toggle('is-chosen', n === link));
   const { need, floor } = link.dataset;
   for (const card of floors) {
     const button = $('.sky-floor__book .sky-btn', card);
@@ -136,11 +187,13 @@ function chooseNeed(link) {
   }
 }
 if (strip) {
-  for (const need of $$('.sky-need')) {
-    need.addEventListener('pointerenter', () => rollFinder(+need.dataset.floor));
-    need.addEventListener('focus', () => rollFinder(+need.dataset.floor));
+  for (const need of needs) {
+    need.addEventListener('pointerenter', () => pointAt(need));
+    need.addEventListener('focus', () => pointAt(need));
+    need.addEventListener('blur', () => pointAt(null));
   }
-  $('.sky-finder__needs').addEventListener('pointerleave', () => rollFinder(chosen ? +chosen.dataset.floor : 0));
+  $('.sky-finder__needs').addEventListener('pointerleave', () => pointAt(null));
+  new IntersectionObserver(([entry]) => { finderInView = entry.isIntersecting; playLive(); }, { threshold: 0.4 }).observe($('.sky-finder__needs'));
 }
 
 // The map loads only when it comes near the screen.
@@ -161,14 +214,22 @@ if (today) {
 }
 
 // Header: hides on the way down, returns on the way up. The language link keeps the place in the page.
-const lang = $('.sky-header__lang');
+const langMenu = $('.sky-lang');
+const lang = $('a', langMenu);
 const langHome = lang.getAttribute('href');
+addEventListener('click', (event) => { if (!langMenu.contains(event.target)) langMenu.open = false; });
+addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !langMenu.open) return;
+  langMenu.open = false;
+  $('summary', langMenu).focus();
+});
 const dark = $$('section[data-tone="dark"]');
 let lastY = scrollY;
 let headerState = '';
 function updateHeader(y) {
   if (Math.abs(y - lastY) > 3) {
     header.classList.toggle('is-hidden', y > lastY && y > 90);
+    if (y > lastY) langMenu.open = false;
     lastY = y;
   }
   const middle = y + vh * 0.5;
@@ -188,14 +249,91 @@ function updateHeader(y) {
   $('.sky-bar').classList.toggle('is-away', away);
 }
 
-/* ---------- 3. Drawings ---------- */
+/* ---------- 3. The treatment films ---------- */
 
 const seen = (el, start = 'top 82%') => ScrollTrigger.create({ trigger: el, start, once: true, onEnter: () => el.classList.add('is-seen') });
 
-// A drawing in the lift appears like a hand draws it.
-function draw(svg, delay = 0) {
-  const lines = $$('.sky-drawing__line', svg);
-  gsap.fromTo(lines, { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, delay, ease: 'power2.inOut', stagger: 0.3 / lines.length, overwrite: true, onComplete: () => gsap.set(lines, { clearProps: 'strokeDasharray,strokeDashoffset' }) });
+// Each floor plays its treatment in three steps. b and c are the times where step two and three begin,
+// part() gives the groups of the drawing in Treatment.jsx by name.
+const ACT = 2.7; // seconds per step
+const landCap = (tl, part, b, c) => tl
+  .fromTo(part('cap'), { y: -96, opacity: 0 }, { y: -66, opacity: 1, duration: 0.8, ease: 'power2.out' }, b)
+  .to(part('cap'), { y: -60, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, b + 0.8)
+  .to(part('cap'), { y: 0, duration: 0.9, ease: 'power3.inOut' }, c)
+  .fromTo(part('ring'), { scale: 0.8, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 0.9, duration: 0.2 }, c + 0.8)
+  .to(part('ring'), { scale: 1.5, opacity: 0, duration: 0.8, ease: 'power2.out' }, c + 1);
+const ACTS = {
+  6: (tl, part, b, c) => {
+    tl.fromTo(part('tooth'), { opacity: 1 }, { opacity: 0, duration: 0.7 }, 1.3)
+      .fromTo(part('decay'), { opacity: 1 }, { opacity: 0.45, duration: 0.3, yoyo: true, repeat: 3 }, 0.2)
+      .fromTo(part('stump'), { opacity: 0 }, { opacity: 1, duration: 0.7 }, 1.3)
+      .fromTo(part('faint'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.3)
+      .to(part('faint'), { opacity: 0, duration: 0.4 }, c);
+    landCap(tl, part, b, c);
+  },
+  7: (tl, part, b, c) => {
+    const files = part('file');
+    const [low, high] = [{ y: 290, height: 0 }, { y: 100, height: 190 }];
+    tl.fromTo(part('nerve'), { opacity: 1 }, { opacity: 0.6, duration: 0.35, yoyo: true, repeat: 5 }, 0.2)
+      .fromTo(part('ring'), { scale: 0.5, opacity: 0.9, transformOrigin: '50% 50%' }, { scale: 1.9, opacity: 0, duration: 1.2, ease: 'power1.out', stagger: 0.5, repeat: 1 }, 0.2)
+      .fromTo(part('door'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, b)
+      .fromTo(part('nerve-clip'), { attr: high }, { attr: low, duration: 1.7, ease: 'none' }, b + 0.6);
+    files.forEach((file, i) => {
+      const out = { x: (i ? 1 : -1) * -30, y: -200 };
+      tl.fromTo(file, { ...out, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.6 }, b + 0.2 + i * 1.15)
+        .to(file, { y: -16, duration: 0.14, yoyo: true, repeat: 1 }, b + 0.8 + i * 1.15)
+        .to(file, { ...out, opacity: 0, duration: 0.4, ease: 'power2.in' }, b + 1.1 + i * 1.15);
+    });
+    tl.fromTo(part('fill-clip'), { attr: low }, { attr: high, duration: 1.4, ease: 'power1.inOut' }, c + 0.1)
+      .fromTo(part('lid'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, c + 1.4);
+  },
+  8: (tl, part, b, c) => {
+    tl.fromTo(part('faint'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.1)
+      .to(part('faint'), { opacity: 0, duration: 0.3 }, 2.2)
+      .fromTo(part('implant'), { y: -140, opacity: 0 }, { y: -120, opacity: 1, duration: 0.4 }, 0.3)
+      .to(part('implant'), { y: 0, duration: 1.6, ease: 'sine.inOut' }, 0.7)
+      .fromTo(part('threads'), { y: 0 }, { y: -12, duration: 0.32, ease: 'none', repeat: 5 }, 0.4)
+      .fromTo($$('circle', part('dots')[0]), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.4, ease: 'back.out(2)', stagger: 0.12 }, b + 0.1);
+    landCap(tl, part, b + 1.6, c + 0.5);
+  },
+  9: (tl, part, b, c) => {
+    const shells = part('shell');
+    tl.fromTo(part('pick'), { x: -84 }, { x: -42, duration: 0.4 }, 0.6).to(part('pick'), { x: 42, duration: 0.5 }, 1.2).to(part('pick'), { x: 0, duration: 0.4 }, 1.9)
+      .fromTo(shells, { scale: 1.5, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1.12, opacity: 1, duration: 0.6, ease: 'power2.out', stagger: 0.28 }, b)
+      .fromTo(shells, { fill: '#DDF3F5', stroke: '#14808F' }, { fill: '#fff', stroke: '#50619B', duration: 0.6 }, c + 0.4)
+      .to(shells, { scale: 1, duration: 0.5, ease: 'power3.inOut', stagger: 0.06 }, c)
+      .fromTo(part('shine'), { x: 0 }, { x: 460, duration: 1.1, ease: 'power1.inOut' }, c + 0.9);
+  },
+  10: (tl, part, b, c) => {
+    tl.fromTo(part('scan'), { x: -10, opacity: 1 }, { x: 420, duration: 2.1, ease: 'sine.inOut' }, 0.3)
+      .fromTo(part('tray'), { y: 130, opacity: 0 }, { y: 0, opacity: 0.42, duration: 1.2, ease: 'power3.out' }, b + 0.1);
+    part('crooked').forEach((tooth, i) => tl.fromTo(tooth, { rotation: +tooth.dataset.turn, y: +tooth.dataset.push, transformOrigin: '50% 50%' }, { rotation: 0, y: 0, duration: 1.6, ease: 'power1.inOut' }, c + i * 0.06));
+  },
+};
+const films = {};
+let film = null; // the one that belongs to the floor on the screen
+let filmSeen = false;
+function makeFilm(floor) {
+  const card = $(`[data-film="${floor}"]`);
+  const part = (name) => $$(`[data-part="${name}"]`, card);
+  const stage = $('svg', card);
+  const steps = $$('li', card);
+  const end = ACT * 3 + 0.5;
+  const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+  ACTS[floor](tl, part, ACT, ACT * 2);
+  $$('.sky-film__bars i', card).forEach((bar, k) => tl.fromTo(bar, { '--fill': 0 }, { '--fill': 1, duration: k === 2 ? ACT + 0.5 : ACT, ease: 'none' }, k * ACT));
+  steps.forEach((step, k) => tl.fromTo(step, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, k * ACT + (k ? 0.1 : 0)).to(step, { opacity: 0, duration: 0.2 }, k === 2 ? end - 0.2 : (k + 1) * ACT - 0.1));
+  tl.fromTo(stage, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0).to(stage, { opacity: 0, duration: 0.3 }, end - 0.3);
+  return tl;
+}
+// Without a floor it only follows the pause button and the place of the lift on the screen.
+function playFilm(floor) {
+  if (floor) {
+    film?.pause();
+    film = films[floor] ??= makeFilm(floor);
+    film.time(paused ? ACT * 3 : 0);
+  }
+  film?.paused(paused || !filmSeen);
 }
 
 /* ---------- 4. The lift ---------- */
@@ -213,10 +351,17 @@ function setupLift() {
     const stage = $('.sky-lift__stage');
     const reel = $('.sky-lift__strip');
     const rows = $$('.sky-lift__row');
+    const panel = $('.sky-lift__panel');
     let move = null;
     // Until the tower has gone, the floors behind it stay out of sight.
     const total = 1 + TOWER;
-    const arrive = ({ progress }) => stage.classList.toggle('is-arriving', progress * total < 2.2);
+    const arrive = ({ progress }) => {
+      const hide = progress * total < 2.2;
+      if (hide === stage.classList.contains('is-arriving')) return;
+      stage.classList.toggle('is-arriving', hide);
+      filmSeen = !hide;
+      playFilm(floorNow < 0 ? 0 : floorNow + 6);
+    };
 
     // One unit is one screen: the tower comes up (0 to 1), its floors light up, then it makes room for floor 6.
     gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: lift, start: 'top bottom', end: () => `top+=${vh * TOWER} top`, scrub: true, invalidateOnRefresh: true, onUpdate: arrive, onRefresh: arrive } })
@@ -236,6 +381,8 @@ function setupLift() {
       const dir = i > floorNow ? 1 : -1; // going up, everything comes from above
       floorNow = i;
       bg.style.backgroundColor = card.dataset.floorBg;
+      bg.style.setProperty('--at', i);
+      panel.style.setProperty('--at', 4 - i);
       move?.progress(1);
       floors.forEach((f) => f !== card && f !== before && f.classList.remove('is-current'));
       card.classList.add('is-current');
@@ -256,17 +403,24 @@ function setupLift() {
         .fromTo($('.sky-floor__card', pane), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.6)
         .fromTo(text, { autoAlpha: 0, y: -dir * 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.05 }, 0.35)
         .set(pane, { clearProps: 'clipPath' });
-      draw($('.sky-drawing', pane), 0.7);
+      playFilm(i + 6);
     };
-    const step = () => show(clamp(Math.floor((scrollY - top.floors - vh * TOWER) / (vh * STEP)), 0, 4));
+    const step = () => {
+      const at = clamp((scrollY - top.floors - vh * TOWER) / (vh * STEP), 0, 4.999);
+      panel.style.setProperty('--fill', (at % 1).toFixed(3));
+      show(Math.floor(at));
+    };
     gsap.set(reel, { yPercent: -80 });
-    ScrollTrigger.create({ trigger: lift, start: 'top bottom', end: 'bottom top', onUpdate: step, onRefresh: () => { measure(); step(); } });
-    return () => { move?.kill(); floorNow = -1; floors.forEach((f) => f.classList.remove('is-current')); gsap.set($$('.sky-floor__window, .sky-floor__card, .sky-floor__text > *', lift), { clearProps: 'all' }); };
+    ScrollTrigger.create({ trigger: lift, start: 'top bottom', end: 'bottom top', onUpdate: step, onRefresh: () => { measure(); step(); }, onToggle: ({ isActive }) => { filmSeen = isActive && !stage.classList.contains('is-arriving'); playFilm(); } });
+    return () => { move?.kill(); film?.pause(); floorNow = -1; floors.forEach((f) => f.classList.remove('is-current')); gsap.set($$('.sky-floor__window, .sky-floor__card, .sky-floor__text > *', lift), { clearProps: 'all' }); };
   });
 
   mm.add(SMALL, () => {
     gsap.fromTo(marks, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: frame, start: 'top 60%', end: 'top 10%', scrub: true } });
-    floors.forEach((f) => ScrollTrigger.create({ trigger: f, start: 'top 55%', once: true, onEnter: () => draw($('.sky-drawing', f)) }));
+    // The cards lie on each other, so only the upper one plays.
+    floors.forEach((f, i) => ScrollTrigger.create({ trigger: f, start: 'top 55%', end: () => `+=${f.offsetHeight}`, onToggle: ({ isActive }) => { if (isActive) { filmSeen = true; playFilm(i + 6); } } }));
+    ScrollTrigger.create({ trigger: lift, start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => { filmSeen = isActive; playFilm(); } });
+    return () => film?.pause();
   });
 }
 

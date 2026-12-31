@@ -30,6 +30,9 @@ const schema = (lang) => ({
   sameAs: [INSTAGRAM, LINKEDIN],
 });
 
+// The fonts of the first screen
+export const FONTS = { ar: ['alexandria-arabic', 'readex-pro-arabic'], en: ['figtree-latin'] };
+
 // Motion starts only when the visitor has not asked for less of it. If motion.js fails, the class goes away again.
 export const BOOT = "(function(d){d.classList.add('has-js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('has-motion');setTimeout(function(){window.skyReady||d.classList.remove('has-motion')},5000)}})(document.documentElement)";
 
@@ -38,7 +41,6 @@ function Document({ lang, page, assets }) {
   const slug = page?.slug ?? '';
   const title = page ? `${page[lang]} | ${t.brand}` : t.title;
   const description = page ? pick(page, 'note', lang) : t.description;
-  const script = lang === 'ar' ? 'arabic' : 'latin';
   return (
     <html lang={lang} dir={t.dir}>
       <head>
@@ -59,8 +61,7 @@ function Document({ lang, page, assets }) {
         <meta property="og:locale" content={lang === 'ar' ? 'ar_KW' : 'en_US'} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/images/icon.svg" type="image/svg+xml" />
-        <link rel="preload" href={`/fonts/alexandria-${script}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href={`/fonts/readex-pro-${script}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        {FONTS[lang].map((font) => <link rel="preload" href={`/fonts/${font}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" key={font} />)}
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <link rel="stylesheet" href={assets.css} />
         <script type="module" src={assets.js} />

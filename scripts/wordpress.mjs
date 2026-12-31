@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 
 const OUT = 'wordpress/sky-dental';
 const server = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' });
-const { renderParts, BOOT } = await server.ssrLoadModule('/src/render.jsx');
+const { renderParts, BOOT, FONTS } = await server.ssrLoadModule('/src/render.jsx');
 const { content, pages, SITE } = await server.ssrLoadModule('/src/site.js');
 await server.close();
 
@@ -30,7 +30,7 @@ for (const lang of ['ar', 'en']) {
   const other = lang === 'ar' ? '/en/' : '/';
   // The language link and the current page depend on the page that is open
   const head = tidy(symbols + '<div class="sky-bg" aria-hidden="true"></div>' + header)
-    .replace(/(class="sky-header__lang" href=")[^"]*"|href="[^"]*"( class="sky-header__lang")/, (all) => all.replace(/href="[^"]*"/, 'href="<?php echo esc_url( sky_switch_url() ); ?>"'))
+    .replace(/(<a class="sky-lang__item" href=")[^"]*"/, '$1<?php echo esc_url( sky_switch_url() ); ?>"')
     .replace(/ aria-current="page"/g, '')
     .replace(/<a href="<\?php echo esc_url\( home_url\( '\/(?:en\/)?([\w/-]*?)\/?' \) \); \?>"/g, (all, slug) => `${all}<?php sky_current( '${slug}' ); ?>`);
   if (!head.includes('sky_switch_url') || !head.includes('sky_current')) throw new Error(`The header has changed, look at ${other} link in scripts/wordpress.mjs`);
@@ -176,8 +176,8 @@ add_action(
 	'wp_head',
 	function () {
 		echo '<script>' . ${quote(BOOT)} . "</script>\\n";
-		foreach ( array( 'alexandria', 'readex-pro' ) as $font ) {
-			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin="anonymous">' . "\\n", esc_url( get_theme_file_uri( 'fonts/' . $font . ( 'ar' === sky_lang() ? '-arabic' : '-latin' ) . '.woff2' ) ) );
+		foreach ( 'en' === sky_lang() ? array( ${FONTS.en.map(quote).join(', ')} ) : array( ${FONTS.ar.map(quote).join(', ')} ) as $font ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin="anonymous">' . "\\n", esc_url( get_theme_file_uri( 'fonts/' . $font . '.woff2' ) ) );
 		}
 		if ( ! is_page() ) {
 			return;

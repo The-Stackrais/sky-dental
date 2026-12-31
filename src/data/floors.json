@@ -7,7 +7,19 @@
     "lineEn": "Crowns and implants that suit your face",
     "photo": "duo.webp",
     "altAr": "دكتورة ودكتور من سكاي في غرفة العلاج",
-    "altEn": "Two Sky doctors in a treatment room"
+    "altEn": "Two Sky doctors in a treatment room",
+    "shortAr": "تيجان وتركيبات",
+    "shortEn": "Crowns",
+    "stepsAr": [
+      "نجهز السن",
+      "نسوي التاج على مقاسه",
+      "ونثبته في مكانه"
+    ],
+    "stepsEn": [
+      "The tooth is shaped",
+      "A crown is made to fit",
+      "Then it is fixed in place"
+    ]
   },
   {
     "floor": 7,
@@ -17,7 +29,19 @@
     "lineEn": "A tooth that hurts, or just a cleaning? Start here",
     "photo": "elsayed.webp",
     "altAr": "د. محمد السيد في غرفة العلاج",
-    "altEn": "Dr. Mohammed El Sayed in the treatment room"
+    "altEn": "Dr. Mohammed El Sayed in the treatment room",
+    "shortAr": "عصب وتنظيف",
+    "shortEn": "Root canal, cleaning",
+    "stepsAr": [
+      "العصب ملتهب",
+      "ننظف القناة",
+      "ونحشيها ونسكرها"
+    ],
+    "stepsEn": [
+      "The nerve is inflamed",
+      "The canal is cleaned",
+      "Then it is filled and closed"
+    ]
   },
   {
     "floor": 8,
@@ -27,7 +51,19 @@
     "lineEn": "Implants, extractions and gum care, with a light hand",
     "photo": "sea.webp",
     "altAr": "غرفة علاج تطل على البحر",
-    "altEn": "A treatment room with a sea view"
+    "altEn": "A treatment room with a sea view",
+    "shortAr": "زراعة ولثة",
+    "shortEn": "Implants, gums",
+    "stepsAr": [
+      "نحط الزرعة في مكان السن",
+      "تثبت مع العظم",
+      "ونركب عليها التاج"
+    ],
+    "stepsEn": [
+      "The implant goes in",
+      "The bone holds it",
+      "Then the crown goes on"
+    ]
   },
   {
     "floor": 9,
@@ -37,7 +73,19 @@
     "lineEn": "Veneers, sometimes without filing. The doctor decides after seeing you",
     "photo": "alazemi.webp",
     "altAr": "د. دعيج العازمي في سكاي",
-    "altEn": "Dr. Duaij Alazemi at Sky"
+    "altEn": "Dr. Duaij Alazemi at Sky",
+    "shortAr": "فينير وتجميل",
+    "shortEn": "Veneers",
+    "stepsAr": [
+      "تختارون اللون",
+      "قشرة رقيقة لكل سن",
+      "ونثبتها من جدام"
+    ],
+    "stepsEn": [
+      "You choose the shade",
+      "A thin shell for each tooth",
+      "Fixed to the front"
+    ]
   },
   {
     "floor": 10,
@@ -47,6 +95,18 @@
     "lineEn": "Clear aligners that come out when you eat and brush",
     "photo": "merza.webp",
     "altAr": "د. سارة ميرزا في سكاي",
-    "altEn": "Dr. Sarah Merza at Sky"
+    "altEn": "Dr. Sarah Merza at Sky",
+    "shortAr": "تقويم شفاف",
+    "shortEn": "Clear aligners",
+    "stepsAr": [
+      "نصور أسنانكم",
+      "تلبسون التقويم",
+      "والأسنان تتحرك شوي شوي"
+    ],
+    "stepsEn": [
+      "Your teeth are scanned",
+      "The aligner goes on",
+      "The teeth move bit by bit"
+    ]
   }
 ]
