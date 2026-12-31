@@ -1,0 +1,14 @@
+[
+  {"id":"merza","floor":10,"ar":"د. سارة ميرزا","titleAr":"استشاري تقويم الأسنان والفكين","en":"Dr. Sarah Merza","titleEn":"Consultant Orthodontist","featured":true},
+  {"id":"alabdullah","floor":10,"ar":"د. عبدالله العبدالله","titleAr":"استشاري تقويم الأسنان والفكين","en":"Dr. Abdullah Al Abdullah","titleEn":"Consultant Orthodontist"},
+  {"id":"almashaan","floor":10,"ar":"د. مشعان المشعان","titleAr":"استشاري تقويم الأسنان والفكين","en":"Dr. Mashaan Almashaan","titleEn":"Consultant Orthodontist"},
+  {"id":"behbehani","floor":9,"ar":"د. أسامة بهبهاني","titleAr":"اختصاصي طب أسنان متقدم وتجميل","en":"Dr. Osama Behbehani","titleEn":"Specialist Advanced Dentistry"},
+  {"id":"alazemi","floor":9,"confirmFloor":true,"ar":"د. دعيج العازمي","titleAr":"اختصاصي تركيب وتجميل وزراعة أسنان","en":"Dr. Duaij Alazemi","titleEn":"Prosthodontist"},
+  {"id":"almethin","floor":8,"ar":"د. صلاح المذن","titleAr":"استشاري زراعة الأسنان وتجميل اللثة","en":"Dr. Salah Al Methin","titleEn":"Consultant Periodontist","featured":true},
+  {"id":"alkhamees","floor":8,"confirmFloor":true,"ar":"د. عبدالرحمن الخميس","titleAr":"اختصاصي لثة وزراعة الأسنان","en":"Dr. Abdulrahman Alkhamees","titleEn":"Specialist Periodontist"},
+  {"id":"abul","floor":7,"confirmFloor":true,"ar":"د. عبدالله ابل","titleAr":"استشاري علاج عصب الأسنان","en":"Dr. Abdullah Abul","titleEn":"Consultant Endodontist"},
+  {"id":"elsayed","floor":7,"ar":"د. محمد السيد","titleAr":"اختصاصي علاج عصب الأسنان","en":"Dr. Mohammed El Sayed","titleEn":"Specialist Endodontist"},
+  {"id":"alsendi","floor":7,"ar":"د. قتيبة السندي","titleAr":"اختصاصي طب أسنان متقدم","en":"Dr. Qutaiba Alsendi","titleEn":"Advanced Dentistry"},
+  {"id":"elkhateeb","floor":7,"ar":"د. داليا الخطيب","titleAr":"ممارس عام طب الأسنان","en":"Dr. Dalia Elkhateeb","titleEn":"General Practitioner"},
+  {"id":"almousawi","floor":6,"ar":"د. حسن الموسوي","titleAr":"استشاري تركيبات وزراعة وتجميل الأسنان","en":"Dr. Hassan Al Mousawi","titleEn":"Consultant Prosthodontist","featured":true}
+]

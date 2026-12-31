@@ -1,0 +1,106 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "brand": "Sky Dental",
+  "title": "Sky Dental | Dental clinic in Salmiya, Kuwait",
+  "description": "Five floors in Noor Tower, Salmiya: crowns, root canal, surgery and gums, clear aligners. Book on WhatsApp 22085666",
+  "skip": "Skip to content",
+  "nav": [
+    { "id": "floors", "label": "Floors" },
+    { "id": "doctors", "label": "Doctors" },
+    { "id": "equipment", "label": "Equipment" },
+    { "id": "visit", "label": "Visit us" }
+  ],
+  "switch": { "label": "عربي", "aria": "النسخة العربية" },
+  "menu": { "open": "Menu", "close": "Close", "pages": "Pages", "treatments": "Treatments", "here": "On the home page", "home": "Home", "soon": "Coming soon", "floor": "Floor" },
+  "book": "Book on WhatsApp",
+  "hero": {
+    "label": "Sky Dental, Salmiya",
+    "lines": ["Every star", "has its place"],
+    "text": "So does every tooth. Five floors in Noor Tower, each with its own doctors.",
+    "cta": "Book on WhatsApp",
+    "cta2": "Come up with us",
+    "rating": "on Google from 473 reviews",
+    "hint": "Scroll and watch the stars line up"
+  },
+  "story": {
+    "aria": "Our story",
+    "text": "In 2017 five dentists opened Sky with one thing in mind: treatment that fits each patient. Today we are five floors, each with its own specialty and doctors, and we hope to be worth your trust."
+  },
+  "finder": {
+    "lines": ["What do", "you need?"],
+    "text": "Choose, and the lift takes you to the right floor, the way stars guide a captain home.",
+    "floor": "Floor",
+    "idle": "Choose",
+    "needs": [
+      { "floor": 7, "label": "A tooth hurts" },
+      { "floor": 7, "label": "Cleaning and check-up" },
+      { "floor": 8, "label": "Bleeding gums" },
+      { "floor": 8, "label": "Implant or extraction" },
+      { "floor": 6, "label": "Crowns" },
+      { "floor": 9, "label": "A nicer smile" },
+      { "floor": 10, "label": "Aligners nobody sees" }
+    ]
+  },
+  "lift": { "title": "Come up with us", "floor": "Floor", "button": "Book on this floor", "panel": "Lift floors", "about": "About", "towerAlt": "Drawing of Noor Tower at night with floors 6 to 10 lit" },
+  "equipment": {
+    "lines": ["Equipment that sees", "what the eye cannot"],
+    "items": [
+      { "id": "scan", "title": "3D scan", "text": "A full picture of jaw and bone before we start" },
+      { "id": "microscope", "title": "Microscope", "text": "Enlarges the tiny root canals during treatment" },
+      { "id": "laser", "title": "Water laser", "text": "Light and a fine water spray, for gums and some tooth treatments" }
+    ]
+  },
+  "doctors": { "words": ["Sky", "doctors"], "text": "Choose your doctor and book directly.", "button": "Book a visit", "drag": "Drag", "row": "All doctors" },
+  "proof": {
+    "aria": "Sky in numbers",
+    "facts": [
+      { "value": "2017", "label": "Opened in" },
+      { "value": "5", "label": "floors" },
+      { "value": "12", "label": "doctors" },
+      { "value": "473", "label": "Google reviews" }
+    ],
+    "accreditation": { "lines": ["Accreditation Canada,", "Gold"], "text": "Sterilisation, equipment and staff are checked against international standards.", "source": "Accreditation Canada" },
+    "invisalign": { "title": "Invisalign, Leading Practice in Kuwait 2026", "text": "By number of clear aligner cases this year." }
+  },
+  "reviews": {
+    "lines": ["What our", "patients say"],
+    "score": "4.8",
+    "scoreAria": "4.8 out of 5 on Google",
+    "praise": "What they mention most: the kind staff.",
+    "read": "Read it on Google",
+    "all": "All reviews on Google"
+  },
+  "visit": {
+    "lines": ["Where", "we are"],
+    "address": ["Noor Tower, Salem Al Mubarak Street", "Salmiya, Block 4", "Floors 6 to 10"],
+    "hoursTitle": "Hours",
+    "hours": [
+      { "days": "Saturday to Wednesday", "time": "10 am to 10 pm" },
+      { "days": "Thursday", "time": "10 am to 8 pm" },
+      { "days": "Friday", "time": "Closed" }
+    ],
+    "coffee": "Coffee will be ready when you arrive.",
+    "coffeeAlt": "Drawing of a coffee cup with stars for steam",
+    "receptionAlt": "The reception of Sky Dental",
+    "map": "Open the map",
+    "call": "Call us",
+    "mapTitle": "Sky Dental on the map"
+  },
+  "ending": { "lines": ["One star is missing.", "Yours."], "text": "Send us a WhatsApp message and we answer during clinic hours.", "cta": "Book on WhatsApp" },
+  "footer": {
+    "slogan": "Worthy of your trust",
+    "contact": "Contact",
+    "licence": "Licence A/173",
+    "credit": "Designed by",
+    "rights": "Sky Dental"
+  },
+  "bar": { "aria": "Quick contact", "call": "Call", "whatsapp": "WhatsApp", "map": "Map" },
+  "soon": { "label": "Coming soon", "text": "We are still putting the stars of this page in place.", "expect": "What you will find here", "back": "See it on the home page", "guideBack": "Back to the home page" },
+  "messages": {
+    "general": "Hello, I would like to book a visit at Sky Dental",
+    "floor": "Hello, I would like to book a visit in {department}, floor {floor}",
+    "doctor": "Hello, I would like to book a visit with {doctor}",
+    "need": "Hello, I would like to book a visit at Sky Dental about: {need}, floor {floor}"
+  }
+}

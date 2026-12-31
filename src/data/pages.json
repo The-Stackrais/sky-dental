@@ -1,0 +1,122 @@
+[
+  {
+    "id": "about",
+    "slug": "about",
+    "section": "inside",
+    "ar": "عن سكاي",
+    "en": "About Sky",
+    "noteAr": "قصة سكاي من 2017 لليوم، والفريق اللي وراها.",
+    "noteEn": "The story of Sky since 2017, and the team behind it.",
+    "photo": "team.webp"
+  },
+  {
+    "id": "treatments",
+    "slug": "treatments",
+    "section": "floors",
+    "ar": "الأدوار والعلاجات",
+    "en": "Floors and treatments",
+    "noteAr": "كل دور وعلاجاته، خطوة بخطوة.",
+    "noteEn": "Every floor and its treatments, step by step.",
+    "photo": "room.webp"
+  },
+  {
+    "id": "clear-aligners",
+    "slug": "treatments/clear-aligners",
+    "parent": "treatments",
+    "floor": 10,
+    "section": "floor-10",
+    "ar": "التقويم الشفاف",
+    "en": "Clear aligners",
+    "noteAr": "شلون يمشي التقويم الشفاف، من أول زيارة لآخر زيارة.",
+    "noteEn": "How clear aligners work, from the first visit to the last.",
+    "photo": "merza.webp"
+  },
+  {
+    "id": "cosmetic",
+    "slug": "treatments/cosmetic",
+    "parent": "treatments",
+    "floor": 9,
+    "section": "floor-9",
+    "ar": "تجميل الأسنان",
+    "en": "Cosmetic dentistry",
+    "noteAr": "الفينير وتجميل الابتسامة، وشنو يناسب حالتكم.",
+    "noteEn": "Veneers and smile design, and what suits you.",
+    "photo": "alazemi.webp"
+  },
+  {
+    "id": "surgery-gums",
+    "slug": "treatments/surgery-gums",
+    "parent": "treatments",
+    "floor": 8,
+    "section": "floor-8",
+    "ar": "الجراحة واللثة",
+    "en": "Surgery and gums",
+    "noteAr": "الزراعة والخلع وعلاج اللثة، وشنو تسوون عقب الزيارة.",
+    "noteEn": "Implants, extractions and gum care, and what to do after your visit.",
+    "photo": "sea.webp"
+  },
+  {
+    "id": "root-canal-general",
+    "slug": "treatments/root-canal-general",
+    "parent": "treatments",
+    "floor": 7,
+    "section": "floor-7",
+    "ar": "علاج العصب والطب العام",
+    "en": "Root canal and general",
+    "noteAr": "علاج العصب والتنظيف والفحص، بكلام بسيط.",
+    "noteEn": "Root canals, cleaning and check-ups, in plain words.",
+    "photo": "elsayed.webp"
+  },
+  {
+    "id": "crowns",
+    "slug": "treatments/crowns",
+    "parent": "treatments",
+    "floor": 6,
+    "section": "floor-6",
+    "ar": "التيجان والتركيبات",
+    "en": "Crowns",
+    "noteAr": "التيجان والتركيبات، وشلون نختار اللي يناسبكم.",
+    "noteEn": "Crowns, and how we choose the one that suits you.",
+    "photo": "duo.webp"
+  },
+  {
+    "id": "doctors",
+    "slug": "doctors",
+    "section": "doctors",
+    "ar": "الدكاترة",
+    "en": "Doctors",
+    "noteAr": "صفحة لكل دكتور: تخصصه ودوره وشلون تحجزون معاه.",
+    "noteEn": "A page for each doctor: specialty, floor and how to book.",
+    "photo": "pair.webp"
+  },
+  {
+    "id": "equipment",
+    "slug": "equipment",
+    "section": "equipment",
+    "ar": "الأجهزة",
+    "en": "Equipment",
+    "noteAr": "شنو يسوي كل جهاز، ومتى نستخدمه.",
+    "noteEn": "What each machine does, and when we use it.",
+    "photo": "microscope.webp"
+  },
+  {
+    "id": "guide",
+    "slug": "patient-guide",
+    "section": "finder",
+    "ar": "دليل المراجع",
+    "en": "Patient guide",
+    "noteAr": "أول زيارة، والتأمين، والمواقف.",
+    "noteEn": "Your first visit, insurance and parking.",
+    "photo": "reception.webp"
+  },
+  {
+    "id": "contact",
+    "slug": "contact",
+    "section": "visit",
+    "ar": "تواصلوا معانا",
+    "en": "Contact",
+    "noteAr": "الخريطة والدوام وكل طرق التواصل.",
+    "noteEn": "The map, the hours and every way to reach us.",
+    "photo": "tower.webp"
+  }
+]

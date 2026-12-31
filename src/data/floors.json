@@ -1,0 +1,52 @@
+[
+  {
+    "floor": 6,
+    "ar": "التركيبات وتجميل الأسنان",
+    "en": "Crowns and cosmetic dentistry",
+    "lineAr": "تيجان وزراعة تمشي مع ملامحكم",
+    "lineEn": "Crowns and implants that suit your face",
+    "photo": "duo.webp",
+    "altAr": "دكتورة ودكتور من سكاي في غرفة العلاج",
+    "altEn": "Two Sky doctors in a treatment room"
+  },
+  {
+    "floor": 7,
+    "ar": "علاج العصب وطب الأسنان العام",
+    "en": "Root canal and general dentistry",
+    "lineAr": "سن يعوركم؟ تنظيف؟ هني البداية",
+    "lineEn": "A tooth that hurts, or just a cleaning? Start here",
+    "photo": "elsayed.webp",
+    "altAr": "د. محمد السيد في غرفة العلاج",
+    "altEn": "Dr. Mohammed El Sayed in the treatment room"
+  },
+  {
+    "floor": 8,
+    "ar": "جراحة الأسنان وتجميل اللثة",
+    "en": "Dental surgery and gum care",
+    "lineAr": "زراعة وخلع وعناية باللثة، بإيد خفيفة",
+    "lineEn": "Implants, extractions and gum care, with a light hand",
+    "photo": "sea.webp",
+    "altAr": "غرفة علاج تطل على البحر",
+    "altEn": "A treatment room with a sea view"
+  },
+  {
+    "floor": 9,
+    "ar": "التركيبات وتجميل الأسنان",
+    "en": "Crowns and cosmetic dentistry",
+    "lineAr": "فينير، وأحياناً من غير برد. الدكتور يقرر حسب حالتكم",
+    "lineEn": "Veneers, sometimes without filing. The doctor decides after seeing you",
+    "photo": "alazemi.webp",
+    "altAr": "د. دعيج العازمي في سكاي",
+    "altEn": "Dr. Duaij Alazemi at Sky"
+  },
+  {
+    "floor": 10,
+    "ar": "مركز التقويم الشفاف",
+    "en": "Clear aligner centre",
+    "lineAr": "تقويم شفاف، تشيلونه وقت الأكل والتنظيف",
+    "lineEn": "Clear aligners that come out when you eat and brush",
+    "photo": "merza.webp",
+    "altAr": "د. سارة ميرزا في سكاي",
+    "altEn": "Dr. Sarah Merza at Sky"
+  }
+]
